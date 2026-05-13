@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --nb-bg: #0d0d0d;
+  --nb-bg-soft: #141414;
+  --nb-card: #1a1a1a;
+  --nb-text: #f5f0e8;
+  --nb-muted: #9b9b9b;
+  --nb-gold: #c9a84c;
+  --nb-line: rgba(201, 168, 76, 0.24);
+}
+
+@theme {
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(201, 168, 76, 0.09), transparent 30%),
+    linear-gradient(180deg, #0d0d0d 0%, #111111 100%);
+  color: var(--nb-text);
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.grain-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 3px 3px, 3px 3px;
+  mask-image: radial-gradient(circle at center, black, transparent 90%);
+}
+
+.nb-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: var(--nb-muted);
+  text-transform: uppercase;
+}
+
+.nb-input,
+.nb-select,
+.nb-textarea {
+  width: 100%;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--nb-text);
+  padding: 0.95rem 1rem;
+  outline: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.nb-input:focus,
+.nb-select:focus,
+.nb-textarea:focus {
+  border-color: rgba(201, 168, 76, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nb-textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
